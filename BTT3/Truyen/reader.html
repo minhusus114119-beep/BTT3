@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Đang tải... - Truyện Của Bạn</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">TRUYỆN CỦA BẠN</a>
+        <div id="header-ch-title" style="font-size: 0.9rem; font-weight: 600;">ĐANG TẢI...</div>
+        <a href="index.html" class="btn btn-secondary">Mục Lục</a>
+    </header>
+
+    <div id="reader-view" class="reader-container">
+        <!-- Images will be injected here -->
+    </div>
+
+    <div class="container" style="display: flex; justify-content: center; margin-bottom: 4rem;">
+        <div class="controls" id="bottom-controls">
+            <!-- Nav buttons will be injected here -->
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-muted);">
+        <p id="footer-status">...</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const chapterId = parseInt(urlParams.get('ch')) || 1;
+            
+            const chapter = storyData.chapters.find(c => c.id === chapterId);
+            if (!chapter) {
+                alert('Không tìm thấy chương!');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Update UI
+            document.title = `Chương ${chapter.id}: ${chapter.title} - ${storyData.title}`;
+            document.getElementById('page-title').innerText = `Chương ${chapter.id}: ${chapter.title}`;
+            document.getElementById('header-ch-title').innerText = `CHƯƠNG ${chapter.id}`;
+            document.getElementById('footer-status').innerText = `Đang đọc: Chương ${chapter.id}: ${chapter.title}`;
+
+            // Inject Images
+            const readerView = document.getElementById('reader-view');
+            for (let i = 1; i <= chapter.pages; i++) {
+                const imgNum = String(i).padStart(3, '0');
+                const img = document.createElement('img');
+                img.src = `images/${chapter.folder}/${imgNum}.jpg`;
+                img.className = 'reader-img';
+                img.loading = 'lazy';
+                img.alt = `Trang ${i}`;
+                img.onerror = function() {
+                    this.src = `https://via.placeholder.com/800x1200?text=Trang+${i}+(Chương+${chapter.id})`;
+                };
+                readerView.appendChild(img);
+            }
+
+            // Inject Controls
+            const controls = document.getElementById('bottom-controls');
+            const prevChapter = storyData.chapters.find(c => c.id === chapterId - 1);
+            const nextChapter = storyData.chapters.find(c => c.id === chapterId + 1);
+
+            if (prevChapter) {
+                controls.innerHTML += `<a href="reader.html?ch=${prevChapter.id}" class="btn btn-secondary">Chương Trước</a>`;
+            } else {
+                controls.innerHTML += `<a href="index.html" class="btn btn-secondary">Quay Lại</a>`;
+            }
+
+            if (nextChapter) {
+                controls.innerHTML += `<a href="reader.html?ch=${nextChapter.id}" class="btn">Chương Tiếp</a>`;
+            } else {
+                controls.innerHTML += `<a href="#" class="btn btn-secondary" style="opacity: 0.5; cursor: not-allowed;">Hết Truyện</a>`;
+            }
+        });
+    </script>
+    <script src="js/reader.js"></script>
+</body>
+</html>

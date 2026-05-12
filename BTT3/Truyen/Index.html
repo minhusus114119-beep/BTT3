@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truyện Của Bạn - Đọc Truyện Online Miễn Phí</title>
+    <meta name="description" content="Khám phá kho truyện tranh, truyện chữ hấp dẫn với trải nghiệm đọc mượt mà nhất.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">TRUYỆN CỦA BẠN</a>
+        <nav>
+            <a href="#" class="btn btn-secondary">Thể Loại</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1 id="story-title" style="font-size: 2.5rem; margin-bottom: 0.5rem;">Truyện Của Bạn</h1>
+            <p id="story-desc" style="color: var(--text-muted); margin-bottom: 2rem;">Đang tải...</p>
+        </section>
+
+        <div id="chapter-list" class="story-grid">
+            <!-- Dynamic content will be injected here -->
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 3rem; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 4rem;">
+        <p>&copy; 2026 Truyện Của Bạn. Được tối ưu cho AWS S3.</p>
+        <a href="admin.html" style="color: var(--primary); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; display: inline-block;">Quản trị hệ thống</a>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('story-title').innerText = storyData.title;
+            document.getElementById('story-desc').innerText = storyData.description;
+            
+            const list = document.getElementById('chapter-list');
+            storyData.chapters.forEach(ch => {
+                const card = document.createElement('a');
+                card.href = `reader.html?ch=${ch.id}`;
+                card.className = 'story-card';
+                card.style.textDecoration = 'none';
+                card.style.color = 'inherit';
+                card.innerHTML = `
+                    <img src="${ch.thumb}" alt="${ch.title}" class="story-thumb" onerror="this.src='https://via.placeholder.com/200x300?text=${encodeURIComponent(ch.title)}'">
+                    <div class="story-info">
+                        <h3 class="story-title">Chương ${ch.id}: ${ch.title}</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Cập nhật: ${ch.date}</p>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>

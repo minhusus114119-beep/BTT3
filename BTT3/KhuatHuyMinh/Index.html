@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1 - Layout Web với Bootstrap</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome cho icon mạng xã hội (yêu cầu 1.1.4) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS tùy chỉnh -->
+    <link rel="stylesheet" href="CSS/Style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- 1.1.2 Menu điều hướng (Tách thành 2 thanh) -->
+    <!-- Thanh trên: Logo/Tên cửa hàng -->
+    <header class="bg-white border-bottom py-3">
+        <div class="container d-flex justify-content-center align-items-center">
+            <a class="navbar-brand fs-1 fw-bolder text-dark" href="#" style="letter-spacing: 2px;">
+                <span class="text-primary">MINH</span>SHOP
+            </a>
+        </div>
+    </header>
+
+    <!-- Thanh dưới: Menu điều hướng -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <button class="navbar-toggler mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link active fw-semibold text-uppercase" href="#">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-uppercase" href="#products">Sản phẩm</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-uppercase" href="#contact">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1.1.1 & 1.1.7 Bố cục chính (2 cột Desktop, 1 cột Mobile) -->
+    <main class="container my-5 flex-grow-1">
+        <div class="row g-4">
+            <!-- 1.1.3 Danh sách sản phẩm (Cột trái) -->
+            <div class="col-lg-8" id="products">
+                <h2 class="mb-4 border-bottom pb-2">Danh sách sản phẩm</h2>
+                <div class="row g-4">
+                    <!-- Sản phẩm 1 -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card product-card h-100" style="cursor: pointer;" 
+                             data-bs-toggle="modal" data-bs-target="#productModal"
+                             data-bs-name="Laptop Gaming"
+                             data-bs-img="https://picsum.photos/id/684/600/400"
+                             data-bs-price="25.000.000 VNĐ"
+                             data-bs-desc="Laptop gaming cấu hình cực mạnh với chip Intel Core i9 thế hệ mới nhất, card đồ họa RTX 4090, màn hình 144Hz cho trải nghiệm mượt mà.">
+                            <img src="https://picsum.photos/id/684/600/400" class="card-img-top" alt="Laptop">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Laptop Gaming</h5>
+                                <p class="card-text text-muted small">Cấu hình mạnh mẽ, phù hợp gaming & đồ họa.</p>
+                                <span class="badge bg-danger fs-6 mb-3">25.000.000 VNĐ</span>
+                                <button class="btn btn-primary btn-sm mt-auto w-100" onclick="event.stopPropagation()">🛒 Mua ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sản phẩm 2 -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card product-card h-100" style="cursor: pointer;"
+                             data-bs-toggle="modal" data-bs-target="#productModal"
+                             data-bs-name="Chuột Không Dây"
+                             data-bs-img="https://picsum.photos/id/1025/600/400"
+                             data-bs-price="450.000 VNĐ"
+                             data-bs-desc="Chuột không dây công nghệ Silent, giảm 90% tiếng ồn. Pin siêu bền lên đến 18 tháng sử dụng liên tục.">
+                            <img src="https://picsum.photos/id/1025/600/400" class="card-img-top" alt="Chuột">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Chuột Không Dây</h5>
+                                <p class="card-text text-muted small">Thiết kế ergonomic, pin trâu 3 tháng.</p>
+                                <span class="badge bg-danger fs-6 mb-3">450.000 VNĐ</span>
+                                <button class="btn btn-primary btn-sm mt-auto w-100" onclick="event.stopPropagation()">🛒 Mua ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sản phẩm 3 -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card product-card h-100" style="cursor: pointer;"
+                             data-bs-toggle="modal" data-bs-target="#productModal"
+                             data-bs-name="Bàn Phím Cơ"
+                             data-bs-img="https://picsum.photos/id/1060/600/400"
+                             data-bs-price="890.000 VNĐ"
+                             data-bs-desc="Bàn phím cơ Blue Switch cho cảm giác gõ cực tốt. Đèn LED RGB 16.8 triệu màu với 18 chế độ nháy khác nhau.">
+                            <img src="https://picsum.photos/id/1060/600/400" class="card-img-top" alt="Bàn phím">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Bàn Phím Cơ</h5>
+                                <p class="card-text text-muted small">Switch Blue, đèn LED RGB tùy chỉnh.</p>
+                                <span class="badge bg-danger fs-6 mb-3">890.000 VNĐ</span>
+                                <button class="btn btn-primary btn-sm mt-auto w-100" onclick="event.stopPropagation()">🛒 Mua ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sản phẩm 4 -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card product-card h-100" style="cursor: pointer;"
+                             data-bs-toggle="modal" data-bs-target="#productModal"
+                             data-bs-name="Tai Nghe Gaming"
+                             data-bs-img="Images/tai_nghe_gaming.png"
+                             data-bs-price="1.200.000 VNĐ"
+                             data-bs-desc="Tai nghe gaming RGB cao cấp với âm thanh vòm 7.1, micro khử tiếng ồn tích hợp, đệm tai siêu mềm êm ái cho những buổi chơi game kéo dài.">
+                            <img src="Images/tai_nghe_gaming.png" class="card-img-top" alt="Tai nghe Gaming" style="object-fit: cover; height: 200px;">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Tai Nghe Gaming</h5>
+                                <p class="card-text text-muted small">Âm thanh 7.1, RGB, micro khử ồn.</p>
+                                <span class="badge bg-danger fs-6 mb-3">1.200.000 VNĐ</span>
+                                <button class="btn btn-primary btn-sm mt-auto w-100" onclick="event.stopPropagation()">🛒 Mua ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sản phẩm 5 -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card product-card h-100" style="cursor: pointer;"
+                             data-bs-toggle="modal" data-bs-target="#productModal"
+                             data-bs-name="Màn Hình 4K"
+                             data-bs-img="Images/man_hinh_4k.png"
+                             data-bs-price="8.500.000 VNĐ"
+                             data-bs-desc="Màn hình cong ultrawide 4K 144Hz, độ phủ màu 99% sRGB, công nghệ HDR400, thích hợp cho cả gaming lẫn thiết kế đồ họa chuyên nghiệp.">
+                            <img src="Images/man_hinh_4k.png" class="card-img-top" alt="Màn hình 4K" style="object-fit: cover; height: 200px;">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Màn Hình 4K</h5>
+                                <p class="card-text text-muted small">Ultrawide cong, 144Hz, 99% sRGB.</p>
+                                <span class="badge bg-danger fs-6 mb-3">8.500.000 VNĐ</span>
+                                <button class="btn btn-primary btn-sm mt-auto w-100" onclick="event.stopPropagation()">🛒 Mua ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.1.4 Thanh bên (Cột phải) -->
+            <aside class="col-lg-4">
+                <div class="card social-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">🌐 Kết nối mạng xã hội</h5>
+                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                            <li><a href="#" class="social-link"><i class="fab fa-facebook fa-lg"></i> Facebook</a></li>
+                            <li><a href="#" class="social-link"><i class="fab fa-twitter fa-lg"></i> Twitter</a></li>
+                            <li><a href="#" class="social-link"><i class="fab fa-instagram fa-lg"></i> Instagram</a></li>
+                            <li><a href="#" class="social-link"><i class="fab fa-linkedin fa-lg"></i> LinkedIn</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- 1.1.5 Chân trang (Footer) -->
+    <footer class="py-4 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="fw-bold">Về chúng tôi</h5>
+                    <p class="small text-secondary">Chuyên cung cấp thiết bị công nghệ chính hãng, giá tốt và dịch vụ hậu mãi tận tâm.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold">Liên kết nhanh</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#">Chính sách bảo hành</a></li>
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#">Câu hỏi thường gặp</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4" id="contact">
+                    <h5 class="fw-bold">Liên hệ</h5>
+                    <ul class="list-unstyled small text-secondary">
+                        <li>📍 123 Đường ABC, Quận 1, TP.HCM</li>
+                        <li>📞 1900 1234</li>
+                        <li>✉️ support@myshop.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-3 border-top border-secondary">
+                <p class="mb-0 small text-secondary">&copy; 2026 MyShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold" id="productModalLabel">Chi tiết sản phẩm</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 pt-0">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <img src="" id="modalProductImg" class="img-fluid rounded shadow-sm border" alt="Product Image">
+                        </div>
+                        <div class="col-md-6">
+                            <h3 class="fw-bold mb-2 text-dark" id="modalProductName"></h3>
+                            <p class="text-danger fs-4 fw-bold mb-3" id="modalProductPrice"></p>
+                            <hr>
+                            <h6 class="fw-bold">Mô tả sản phẩm:</h6>
+                            <p class="text-secondary small lh-lg" id="modalProductDesc"></p>
+                            <div class="mt-4 d-grid">
+                                <button class="btn btn-primary btn-lg fw-bold">Thêm vào giỏ hàng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script xử lý đổ dữ liệu vào Modal -->
+    <script>
+        const productModal = document.getElementById('productModal');
+        if (productModal) {
+            productModal.addEventListener('show.bs.modal', event => {
+                const card = event.relatedTarget;
+                const name = card.getAttribute('data-bs-name');
+                const img = card.getAttribute('data-bs-img');
+                const price = card.getAttribute('data-bs-price');
+                const desc = card.getAttribute('data-bs-desc');
+
+                productModal.querySelector('#modalProductName').textContent = name;
+                productModal.querySelector('#modalProductImg').src = img;
+                productModal.querySelector('#modalProductPrice').textContent = price;
+                productModal.querySelector('#modalProductDesc').textContent = desc;
+            });
+        }
+    </script>
+</body>
+</html>

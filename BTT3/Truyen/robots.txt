@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://truyen-cua-ban.s3.amazonaws.com/sitemap.xml

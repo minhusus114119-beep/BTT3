@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị - Truyện Của Bạn</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-form {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-dark);
+            color: white;
+            outline: none;
+        }
+        input:focus {
+            border-color: var(--primary);
+        }
+        .chapter-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .btn-danger {
+            background: var(--accent);
+        }
+        .export-area {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: #000;
+            border-radius: 12px;
+            position: relative;
+        }
+        #export-code {
+            width: 100%;
+            height: 200px;
+            background: transparent;
+            color: #10b981;
+            border: none;
+            font-family: monospace;
+            font-size: 0.8rem;
+            resize: none;
+        }
+        .badge {
+            background: var(--primary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">ADMIN DASHBOARD</a>
+        <a href="index.html" class="btn btn-secondary">Xem Trang Chủ</a>
+    </header>
+
+    <main class="container">
+        <h1>Quản Lý Truyện</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Thêm, sửa, hoặc xoá chương truyện tại đây.</p>
+
+        <div class="admin-form">
+            <h2 style="margin-bottom: 1.5rem;">Thêm Chương Mới</h2>
+            
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px;">
+                <div style="flex: 1;">
+                    <label>Tải ảnh từ máy (để tự động đếm trang)</label>
+                    <input type="file" id="file-images" multiple accept="image/*" style="padding: 5px;">
+                </div>
+                <div style="flex: 1;">
+                    <label>Hoặc file Word (.docx)</label>
+                    <input type="file" id="file-word" accept=".docx" style="padding: 5px;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Tiêu đề chương</label>
+                <input type="text" id="ch-title" placeholder="Ví dụ: Bí ẩn trong hang tối">
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Thư mục ảnh (trong /images/)</label>
+                    <input type="text" id="ch-folder" placeholder="Ví dụ: ch3">
+                </div>
+                <div class="form-group">
+                    <label>Số lượng trang (ảnh)</label>
+                    <input type="number" id="ch-pages" value="0">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Link ảnh bìa (Thumbnail)</label>
+                <input type="text" id="ch-thumb" placeholder="images/cover/ch3.jpg">
+            </div>
+            
+            <div id="file-info" style="margin-bottom: 1rem; font-size: 0.9rem; color: #10b981; display: none;">
+                <!-- Auto-detected info -->
+            </div>
+
+            <button class="btn" onclick="addChapter()">Thêm Vào Danh Sách</button>
+        </div>
+
+        <div id="admin-list">
+            <!-- List of chapters will be rendered here -->
+        </div>
+
+        <div class="export-area">
+            <h3 style="margin-bottom: 1rem; color: white;">Bước cuối: Xuất dữ liệu</h3>
+            <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1rem;">Sau khi thay đổi, hãy copy đoạn mã dưới đây và dán đè vào file <b>js/data.js</b> rồi upload lên S3.</p>
+            <textarea id="export-code" readonly></textarea>
+            <button class="btn" style="margin-top: 1rem;" onclick="copyCode()">Copy Mã Dữ Liệu</button>
+        </div>
+    </main>
+
+    <!-- Mammoth.js for Word processing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        let localData = {...storyData};
+
+        // Auto-detect from Image Files
+        document.getElementById('file-images').addEventListener('change', function(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                const pages = files.length;
+                document.getElementById('ch-pages').value = pages;
+                
+                // Suggest folder name based on next ID
+                const nextId = localData.chapters.length > 0 ? Math.max(...localData.chapters.map(c => c.id)) + 1 : 1;
+                document.getElementById('ch-folder').value = `ch${nextId}`;
+                document.getElementById('ch-title').value = `Chương ${nextId}`;
+                
+                document.getElementById('file-info').style.display = 'block';
+                document.getElementById('file-info').innerText = `✅ Đã nhận diện ${pages} ảnh. Hệ thống đã tự điền thông tin gợi ý.`;
+            }
+        });
+
+        // Auto-detect from Word File
+        document.getElementById('file-word').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const arrayBuffer = e.target.result;
+                mammoth.extractRawText({arrayBuffer: arrayBuffer}).then(result => {
+                    const text = result.value;
+                    const titleMatch = text.split('\n')[0].substring(0, 50);
+                    document.getElementById('ch-title').value = titleMatch || "Chương mới từ Word";
+                    document.getElementById('file-info').style.display = 'block';
+                    document.getElementById('file-info').innerText = `✅ Đã đọc file Word. Tiêu đề gợi ý: ${titleMatch}`;
+                });
+            };
+            reader.readAsArrayBuffer(file);
+        });
+
+        function renderList() {
+            const list = document.getElementById('admin-list');
+            list.innerHTML = '<h2>Danh Sách Hiện Tại</h2><br>';
+            
+            localData.chapters.sort((a, b) => b.id - a.id).forEach(ch => {
+                const item = document.createElement('div');
+                item.className = 'chapter-item';
+                item.innerHTML = `
+                    <div>
+                        <strong>Chương ${ch.id}: ${ch.title}</strong>
+                        <span class="badge">${ch.pages} trang</span>
+                        <div style="font-size: 0.8rem; color: var(--text-muted)">Thư mục: /images/${ch.folder}</div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn btn-secondary btn-sm" onclick="editChapter(${ch.id})">Sửa</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteChapter(${ch.id})">Xoá</button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+            updateExportCode();
+        }
+
+        function addChapter() {
+            const title = document.getElementById('ch-title').value;
+            const folder = document.getElementById('ch-folder').value;
+            const pages = parseInt(document.getElementById('ch-pages').value);
+            const thumb = document.getElementById('ch-thumb').value || `images/cover/${folder}.jpg`;
+
+            if (!title || !folder) return alert('Vui lòng điền đủ thông tin!');
+
+            const newId = localData.chapters.length > 0 ? Math.max(...localData.chapters.map(c => c.id)) + 1 : 1;
+            
+            localData.chapters.push({
+                id: newId,
+                title: title,
+                date: new Date().toLocaleDateString('vi-VN'),
+                thumb: thumb,
+                folder: folder,
+                pages: pages
+            });
+
+            renderList();
+            // Clear form
+            document.getElementById('ch-title').value = '';
+            document.getElementById('ch-folder').value = '';
+        }
+
+        function deleteChapter(id) {
+            if (confirm('Bạn có chắc muốn xoá chương này?')) {
+                localData.chapters = localData.chapters.filter(c => c.id !== id);
+                renderList();
+            }
+        }
+
+        function editChapter(id) {
+            const ch = localData.chapters.find(c => c.id === id);
+            const newTitle = prompt('Nhập tiêu đề mới:', ch.title);
+            if (newTitle) {
+                ch.title = newTitle;
+                renderList();
+            }
+        }
+
+        function updateExportCode() {
+            const code = `const storyData = ${JSON.stringify(localData, null, 4)};`;
+            document.getElementById('export-code').value = code;
+        }
+
+        function copyCode() {
+            const copyText = document.getElementById('export-code');
+            copyText.select();
+            document.execCommand('copy');
+            alert('Đã copy mã! Hãy dán vào file js/data.js');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderList);
+    </script>
+</body>
+</html>
